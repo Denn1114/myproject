@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Товари{% endblock %}
+
+{% block content %}
+<h2>Товари</h2>
+<form method="POST" class="mb-4">
+    <div class="mb-3">
+        <label for="name" class="form-label">Назва товару</label>
+        <input type="text" class="form-control" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="price" class="form-label">Ціна</label>
+        <input type="number" class="form-control" name="price" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Додати товар</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Ціна</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product[0] }}</td>
+            <td>{{ product[1] }}</td>
+            <td>{{ product[2] }}</td>
+            <td><a href="{{ url_for('delete_product', id=product[0]) }}" class="btn btn-danger btn-sm">Видалити</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

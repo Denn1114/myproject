@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Замовлення{% endblock %}
+
+{% block content %}
+<h2>Замовлення</h2>
+<form method="POST" class="mb-4">
+    <div class="mb-3">
+        <label for="customer_id" class="form-label">ID клієнта</label>
+        <input type="number" class="form-control" name="customer_id" required>
+    </div>
+    <div class="mb-3">
+        <label for="status" class="form-label">Статус</label>
+        <select name="status" class="form-select">
+            <option value="new">Новий</option>
+            <option value="processing">В обробці</option>
+            <option value="completed">Виконано</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Додати замовлення</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>ID клієнта</th>
+            <th>Статус</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order[0] }}</td>
+            <td>{{ order[1] }}</td>
+            <td>{{ order[2] }}</td>
+            <td><a href="{{ url_for('delete_order', id=order[0]) }}" class="btn btn-danger btn-sm">Видалити</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Клієнти{% endblock %}
+
+{% block content %}
+<h2>Клієнти</h2>
+<form method="POST" class="mb-4">
+    <div class="mb-3">
+        <label class="form-label">Ім'я</label>
+        <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Додати клієнта</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ім'я</th>
+            <th>Email</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client[0] }}</td>
+            <td>{{ client[1] }}</td>
+            <td>{{ client[2] }}</td>
+            <td><a href="{{ url_for('delete_client', id=client[0]) }}" class="btn btn-danger btn-sm">Видалити</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
